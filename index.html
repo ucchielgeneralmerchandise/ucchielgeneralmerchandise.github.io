@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCCHIEL GENERAL MERCHANDISE | Pure, Natural & Healthy Palm Oil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        palm: {
+                            red: '#B91C1C',
+                            deep: '#7F1D1D',
+                            gold: '#F59E0B',
+                            amber: '#D97706',
+                            green: '#14532D',
+                            leaf: '#15803D',
+                            cream: '#FFFBEB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-amber-200 selection:text-red-900">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-palm-green text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+            <span class="flex items-center gap-1.5">
+                <i data-lucide="leaf" class="w-4 h-4 text-amber-400"></i>
+                100% Pure • Natural • Healthy Red Palm Oil
+            </span>
+            <span class="hidden md:inline text-emerald-300">|</span>
+            <span class="flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                No 2 Ezekiah Street, Aroma, Awka, Anambra State
+            </span>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-700 via-red-600 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-lg sm:text-xl tracking-tight text-palm-green leading-none">UCCHIEL</span>
+                        <span class="block text-[10px] sm:text-xs font-bold tracking-widest text-red-700 uppercase mt-0.5">General Merchandise</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-stone-700">
+                    <a href="#about" class="hover:text-red-700 transition-colors">Our Quality</a>
+                    <a href="#products" class="hover:text-red-700 transition-colors">Gallons & Sizes</a>
+                    <a href="#process" class="hover:text-red-700 transition-colors">Production</a>
+                    <a href="#sticker-showcase" class="hover:text-red-700 transition-colors">Official Label</a>
+                    <a href="#contact" class="hover:text-red-700 transition-colors">Contact</a>
+                </nav>
+
+                <!-- CTA & Cart Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openPhotoManager()" class="hidden sm:inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition-colors" title="Load your local image files into the live preview">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-red-700"></i>
+                        <span>Load Photos</span>
+                    </button>
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition-colors" aria-label="View Order List">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-red-700 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                    <a href="#products" class="hidden sm:inline-flex items-center gap-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all">
+                        Order Oil
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-stone-700 hover:bg-stone-100" aria-label="Open Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Our Quality</a>
+            <a href="#products" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Gallons & Sizes</a>
+            <a href="#process" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Production</a>
+            <a href="#sticker-showcase" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Official Label</a>
+            <a href="#contact" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Contact & Location</a>
+            <button onclick="openPhotoManager()" class="w-full text-left py-2.5 px-3 rounded-lg font-bold text-red-700 bg-amber-50 flex items-center gap-2">
+                <i data-lucide="image-plus" class="w-4 h-4"></i> Load Your Local Photos
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-amber-50 via-white to-red-50/60 py-12 sm:py-20 lg:py-24">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-900/10 text-palm-green border border-green-800/20 text-xs sm:text-sm font-bold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
+                        100% Natural • Unadulterated • Rich in Nutrients
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 leading-tight">
+                        Pure, Natural &amp; Healthy <span class="text-red-700">Red Palm Oil</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Welcome to <strong class="text-palm-green">UCCHIEL GENERAL MERCHANDISE</strong>. We supply freshly processed, rich, and hygienic red palm oil directly from Awka, Anambra State—available in convenient 750ml bottles up to bulk wholesale jerrycans and drums.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-red-700 hover:bg-red-800 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-red-700/25 transition-all hover:-translate-y-0.5">
+                            <span>Explore Gallons &amp; Order</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="tel:+2348037499726" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-800 border-2 border-stone-200 font-bold px-7 py-3.5 rounded-2xl transition-all">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-palm-green"></i>
+                            <span>+234 803 749 9726</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-red-700">100%</p>
+                            <p class="text-xs sm:text-sm text-stone-500 font-medium">Pure &amp; Natural</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-palm-green">Zero</p>
+                            <p class="text-xs sm:text-sm text-stone-500 font-medium">Additives or Dyes</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-amber-600">Bulk &amp; Retail</p>
+                            <p class="text-xs sm:text-sm text-stone-500 font-medium">750ml to 25L+</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Sticker / Product Visual Column -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <!-- Golden Glow Frame -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-red-700 via-amber-400 to-green-800 rounded-3xl opacity-30 blur-lg"></div>
+                        
+                        <!-- Official Product Sticker Card -->
+                        <div class="relative bg-white p-3 rounded-3xl shadow-2xl border-2 border-amber-300">
+                            <div id="hero-sticker-slot" class="overflow-hidden rounded-2xl bg-amber-50">
+                                <!-- Complete Illustrated Brand Sticker (Matches your uploaded sticker design & all details) -->
+                                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-100 p-4 sm:p-5 text-center border-4 border-red-700 shadow-inner">
+                                    <!-- Decorative Palm Fronds Top Corners -->
+                                    <svg class="absolute top-0 left-0 w-24 h-24 text-green-700/40 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                                        <path d="M0 0 C40 5, 75 25, 95 65 C65 45, 35 30, 0 35 Z"/>
+                                        <path d="M0 0 C25 35, 35 65, 30 95 C20 65, 10 40, 0 25 Z"/>
+                                    </svg>
+                                    <svg class="absolute top-0 right-0 w-24 h-24 text-green-700/40 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="currentColor">
+                                        <path d="M0 0 C40 5, 75 25, 95 65 C65 45, 35 30, 0 35 Z"/>
+                                        <path d="M0 0 C25 35, 35 65, 30 95 C20 65, 10 40, 0 25 Z"/>
+                                    </svg>
+
+                                    <!-- Top Header -->
+                                    <div class="relative bg-white/95 backdrop-blur-sm rounded-2xl py-2.5 px-3 shadow-sm border border-amber-300 mb-2">
+                                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-palm-green leading-none">UCCHIEL</h2>
+                                        <div class="inline-block bg-palm-green text-white text-[10px] sm:text-[11px] font-bold tracking-widest px-3 py-0.5 rounded-full mt-1">
+                                            GENERAL MERCHANDISE
+                                        </div>
+                                    </div>
+
+                                    <!-- Palm Oil Title + Golden Drop -->
+                                    <div class="relative my-2">
+                                        <span class="font-display italic font-black text-4xl sm:text-5xl text-red-700 drop-shadow-[0_2px_0_rgba(250,204,21,1)]">
+                                            Palm Oil
+                                        </span>
+                                        <div class="flex items-center justify-center gap-1.5 mt-1">
+                                            <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                                            <p class="text-palm-green font-extrabold italic text-xs sm:text-sm">Pure • Natural • Healthy</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Center Visual: 3 Clear Ribbed 750ml/5L Bottles + Palm Fruits + 100% Natural Badge -->
+                                    <div class="relative my-3 bg-gradient-to-b from-white/80 to-amber-50/95 rounded-2xl p-3 border border-amber-300 shadow-sm">
+                                        <div class="flex items-end justify-center gap-2 pt-2">
+                                            <!-- Left Ribbed Bottle -->
+                                            <svg class="w-14 h-24 drop-shadow" viewBox="0 0 70 120" fill="none">
+                                                <rect x="24" y="4" width="22" height="9" rx="2" fill="#FACC15" stroke="#CA8A04" stroke-width="1"/>
+                                                <path d="M22 13H48L56 26V110C56 113.3 53.3 116 50 116H20C16.7 116 14 113.3 14 110V26L22 13Z" fill="#B91C1C"/>
+                                                <path d="M14 40H56M14 55H56M14 70H56M14 85H56M14 100H56" stroke="#7F1D1D" stroke-width="2.5"/>
+                                                <path d="M22 28C22 28 24 95 24 105" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                                            </svg>
+
+                                            <!-- Center Main Ribbed Gallon Bottle -->
+                                            <svg class="w-20 h-32 drop-shadow-md" viewBox="0 0 84 136" fill="none">
+                                                <rect x="28" y="4" width="28" height="11" rx="3" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>
+                                                <path d="M54 16H68C71 16 73 18 73 21V36H64V24H54V16Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+                                                <path d="M24 15H60L70 32V124C70 128.4 66.4 132 62 132H22C17.6 132 14 128.4 14 124V32L24 15Z" fill="#DC2626"/>
+                                                <path d="M14 46H70M14 62H70M14 78H70M14 94H70M14 110H70" stroke="#7F1D1D" stroke-width="3"/>
+                                                <path d="M24 34C24 34 26 112 26 120" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+                                            </svg>
+
+                                            <!-- Right Ribbed Bottle + 100% Natural Seal -->
+                                            <div class="relative">
+                                                <svg class="w-14 h-24 drop-shadow" viewBox="0 0 70 120" fill="none">
+                                                    <rect x="24" y="4" width="22" height="9" rx="2" fill="#FACC15" stroke="#CA8A04" stroke-width="1"/>
+                                                    <path d="M22 13H48L56 26V110C56 113.3 53.3 116 50 116H20C16.7 116 14 113.3 14 110V26L22 13Z" fill="#B91C1C"/>
+                                                    <path d="M14 40H56M14 55H56M14 70H56M14 85H56M14 100H56" stroke="#7F1D1D" stroke-width="2.5"/>
+                                                </svg>
+                                                <div class="absolute -bottom-2 -right-2 w-14 h-14 rounded-full bg-palm-green border-2 border-amber-300 text-white flex flex-col items-center justify-center shadow-lg">
+                                                    <span class="text-[11px] font-black leading-none text-amber-300">100%</span>
+                                                    <span class="text-[7px] font-extrabold tracking-tight leading-tight">NATURAL</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Palm Kernel Fruits Cluster Bar -->
+                                        <div class="mt-3 pt-2 border-t border-amber-200/80 flex items-center justify-center gap-2 text-[11px] font-bold text-amber-900">
+                                            <span class="inline-block w-3 h-3 rounded-full bg-gradient-to-tr from-stone-900 via-red-700 to-amber-500"></span>
+                                            <span>Freshly Pressed Ripe Palm Fruits</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Sticker Details (Exact Text from your Sticker) -->
+                                    <div class="bg-red-700 text-white rounded-2xl p-3 text-left text-[11px] sm:text-xs space-y-1.5 shadow-inner border border-amber-300/60">
+                                        <div class="flex items-start gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-amber-300 text-red-900 flex items-center justify-center shrink-0 mt-0.5">
+                                                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                                            </span>
+                                            <span class="font-bold leading-snug">NO 2 EZEKIAH STREET, AROMA, AWKA, ANAMBRA STATE, NIGERIA.</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-amber-300 text-red-900 flex items-center justify-center shrink-0">
+                                                <i data-lucide="mail" class="w-3 h-3"></i>
+                                            </span>
+                                            <span class="font-medium">chukwulofavour@gmail.com</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-amber-300 text-red-900 flex items-center justify-center shrink-0">
+                                                <i data-lucide="phone" class="w-3 h-3"></i>
+                                            </span>
+                                            <span class="font-extrabold">0803 749 9726</span>
+                                        </div>
+                                        <div class="pt-1 text-center">
+                                            <span class="inline-block bg-amber-300 text-red-950 font-black px-4 py-1 rounded-full text-xs shadow-xs">
+                                                Net Volume 750ml &amp; Bulk Gallons
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 px-2 flex items-center justify-between text-xs text-stone-500 font-medium">
+                                <span>Official Brand Sticker</span>
+                                <button onclick="openPhotoManager()" class="text-red-700 hover:underline font-bold">Swap with Photo File</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / About Section -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-red-700 font-bold tracking-wider uppercase text-xs sm:text-sm">Why Choose UCCHIEL</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mt-2">
+                    Uncompromising Purity From Source to Kitchen
+                </h2>
+                <p class="text-stone-600 mt-4 text-base sm:text-lg">
+                    At <strong>UCCHIEL GENERAL MERCHANDISE</strong>, we pride ourselves on delivering authentic, rich red palm oil that preserves its natural aroma, vibrant color, and essential vitamins.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-amber-50/60 border border-amber-200/80 rounded-3xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-red-700 text-white flex items-center justify-center mb-6 shadow-md">
+                        <i data-lucide="droplet" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">100% Pure &amp; Unadulterated</h3>
+                    <p class="text-stone-600 leading-relaxed">
+                        Extracted from carefully selected ripe palm fruits with zero artificial coloring, chemical preservatives, or dilution. Pure traditional richness in every drop.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-green-50/60 border border-green-200/80 rounded-3xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-palm-green text-white flex items-center justify-center mb-6 shadow-md">
+                        <i data-lucide="heart-pulse" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">Naturally Healthy &amp; Nutritious</h3>
+                    <p class="text-stone-600 leading-relaxed">
+                        Naturally packed with beta-carotene (Pro-Vitamin A), Vitamin E tocotrienols, and healthy antioxidants that elevate the taste and nutritional value of your meals.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-stone-50 border border-stone-200/80 rounded-3xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-6 shadow-md">
+                        <i data-lucide="package-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">Hygienic Gallon Packaging</h3>
+                    <p class="text-stone-600 leading-relaxed">
+                        Carefully filtered and sealed in clean, food-grade containers—from handy 750ml household bottles to 5L, 10L, and 25L gallons for caterers, restaurants, and distributors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products & Gallons Section -->
+    <section id="products" class="py-16 sm:py-24 bg-stone-100/80 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-palm-green font-bold tracking-wider uppercase text-xs sm:text-sm">Our Product Line</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mt-1">
+                        Gallons &amp; Bottle Samples Available
+                    </h2>
+                    <p class="text-stone-600 mt-2 max-w-2xl">
+                        Visual samples of our sealed palm oil bottles, red-capped jerrycans, and stacked wholesale gallons ready for delivery.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openPhotoManager()" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-300 text-xs sm:text-sm font-bold text-amber-900 shadow-xs transition-colors">
+                        <i data-lucide="camera" class="w-4 h-4 text-red-700"></i>
+                        <span>Preview Your Camera Photos</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid featuring Realistic Illustrated Samples of User's Gallons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                
+                <!-- Product 1: 750ml Ribbed Table Bottle (Matches Sticker Bottles) -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div id="product-img-1" class="relative h-64 bg-gradient-to-b from-amber-50 to-orange-50/70 p-4 flex items-center justify-center overflow-hidden border-b border-stone-100">
+                        <span class="absolute top-3 left-3 bg-palm-green text-white text-[11px] font-bold px-3 py-1 rounded-full z-10 shadow-xs">
+                            Net Volume 750ml
+                        </span>
+                        <!-- Realistic SVG Sample of Ribbed Clear Bottle with Yellow Cap & Rich Red Palm Oil -->
+                        <svg class="h-52 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300" viewBox="0 0 140 220" fill="none">
+                            <!-- Yellow Screw Cap -->
+                            <rect x="52" y="10" width="36" height="14" rx="3" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                            <path d="M56 10V24M62 10V24M68 10V24M74 10V24M80 10V24M84 10V24" stroke="#EAB308" stroke-width="1.5"/>
+                            <!-- Side Handle -->
+                            <path d="M88 28H108C113 28 117 32 117 37V66H104V41H88V28Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                            <!-- Bottle Neck -->
+                            <path d="M54 24H86L104 48V198C104 204.6 98.6 210 92 210H48C41.4 210 36 204.6 36 198V48L54 24Z" fill="#B91C1C"/>
+                            <!-- Golden Oil Meniscus at Top -->
+                            <path d="M47 36H93L100 48H40L47 36Z" fill="#F59E0B" opacity="0.85"/>
+                            <!-- Horizontal Bottle Ribs -->
+                            <rect x="36" y="64" width="68" height="4" fill="#7F1D1D" opacity="0.55"/>
+                            <rect x="36" y="84" width="68" height="4" fill="#7F1D1D" opacity="0.55"/>
+                            <rect x="36" y="104" width="68" height="4" fill="#7F1D1D" opacity="0.55"/>
+                            <rect x="36" y="156" width="68" height="4" fill="#7F1D1D" opacity="0.55"/>
+                            <rect x="36" y="176" width="68" height="4" fill="#7F1D1D" opacity="0.55"/>
+                            <!-- UCCHIEL Brand Label Wrap -->
+                            <rect x="38" y="112" width="64" height="38" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+                            <text x="70" y="125" text-anchor="middle" fill="#14532D" font-family="Inter, sans-serif" font-weight="900" font-size="9">UCCHIEL</text>
+                            <text x="70" y="136" text-anchor="middle" fill="#B91C1C" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="11">Palm Oil</text>
+                            <text x="70" y="145" text-anchor="middle" fill="#15803D" font-family="Inter, sans-serif" font-weight="700" font-size="6.5">100% NATURAL • 750ml</text>
+                            <!-- Gloss Reflection -->
+                            <path d="M48 52V194" stroke="#FCA5A5" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-lg font-extrabold text-stone-900">750ml Table Bottle</h3>
+                                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Retail</span>
+                            </div>
+                            <p class="text-sm text-stone-600 mt-2">
+                                Convenient kitchen-ready 750ml sealed bottle featuring the official UCCHIEL 100% Natural label.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <button onclick="addToOrder('750ml Table Bottle', 'Net Volume 750ml')" class="w-full bg-red-700 hover:bg-red-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: 5 Litre Red-Capped Translucent Jerrycan (Matches Photo 1000490755.jpg) -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div id="product-img-2" class="relative h-64 bg-gradient-to-b from-stone-50 to-amber-50/40 p-4 flex items-center justify-center overflow-hidden border-b border-stone-100">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold px-3 py-1 rounded-full z-10 shadow-xs">
+                            Family Gallon
+                        </span>
+                        <!-- Realistic SVG Sample of your Red-Capped Translucent Jerrycan with Deep Red Oil -->
+                        <svg class="h-52 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300" viewBox="0 0 180 210" fill="none">
+                            <!-- Red Screw Cap on Right -->
+                            <rect x="116" y="16" width="34" height="16" rx="3" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/>
+                            <path d="M120 16V32M125 16V32M130 16V32M135 16V32M140 16V32M145 16V32" stroke="#B91C1C" stroke-width="1.5"/>
+                            <!-- Cap Collar -->
+                            <rect x="114" y="32" width="38" height="6" rx="1" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+                            <!-- Jerrycan Body (Translucent Plastic filled with Rich Red Palm Oil) -->
+                            <path d="M42 20H98L114 38H152C158 38 162 42 162 48V186C162 194 156 200 148 200H34C26 200 20 194 20 186V56C20 36 30 20 42 20Z" fill="url(#palmGallonGrad1)" stroke="#D97706" stroke-width="1.5"/>
+                            <!-- Molded Top Handle Cutout -->
+                            <rect x="44" y="32" width="48" height="18" rx="9" fill="#FAF8F5" stroke="#D97706" stroke-width="1.5"/>
+                            <!-- Yellowish Oil Tint at Top Handle -->
+                            <path d="M36 22H96L102 30H32L36 22Z" fill="#FACC15" opacity="0.65"/>
+                            <!-- Recessed Center Panel -->
+                            <rect x="36" y="68" width="110" height="114" rx="10" fill="#991B1B" fill-opacity="0.25" stroke="#FCA5A5" stroke-width="1.5" stroke-opacity="0.5"/>
+                            <!-- Subtle Highlight -->
+                            <path d="M28 64V182" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+                            <defs>
+                                <linearGradient id="palmGallonGrad1" x1="90" y1="20" x2="90" y2="200" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#F59E0B"/>
+                                    <stop offset="16%" stop-color="#B91C1C"/>
+                                    <stop offset="100%" stop-color="#7F1D1D"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-lg font-extrabold text-stone-900">5 Litres Gallon</h3>
+                                <span class="text-xs font-bold bg-red-50 text-red-800 px-2.5 py-1 rounded-lg">Popular</span>
+                            </div>
+                            <p class="text-sm text-stone-600 mt-2">
+                                Sturdy, leak-proof 5L red-capped jerrycan filled with pure, rich red palm oil for everyday family cooking.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <button onclick="addToOrder('5 Litres Gallon', 'Standard Family Jerrycan')" class="w-full bg-red-700 hover:bg-red-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: 10 Litre Heavy-Duty Gallon (Matches Close-up Handle & Red Cap Photo 1000490751.jpg) -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div id="product-img-3" class="relative h-64 bg-gradient-to-b from-stone-50 to-red-50/40 p-4 flex items-center justify-center overflow-hidden border-b border-stone-100">
+                        <span class="absolute top-3 left-3 bg-red-700 text-white text-[11px] font-bold px-3 py-1 rounded-full z-10 shadow-xs">
+                            Caterers &amp; Events
+                        </span>
+                        <!-- Realistic SVG Sample of 10L Heavy-Duty Gallon with Yellow Handle Rim & Red Cap -->
+                        <svg class="h-52 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300" viewBox="0 0 190 215" fill="none">
+                            <!-- Red Ribbed Screw Cap -->
+                            <rect x="124" y="14" width="38" height="18" rx="3" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
+                            <path d="M128 14V32M134 14V32M140 14V32M146 14V32M152 14V32M158 14V32" stroke="#B91C1C" stroke-width="1.5"/>
+                            <rect x="122" y="32" width="42" height="6" rx="1" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+                            <!-- Main 10L Container -->
+                            <path d="M38 18H104L122 38H162C168 38 172 43 172 49V192C172 200 166 206 158 206H30C22 206 16 200 16 192V56C16 35 26 18 38 18Z" fill="url(#palmGallonGrad2)" stroke="#B45309" stroke-width="1.5"/>
+                            <!-- Golden Yellow Handle Top -->
+                            <path d="M35 19H103L110 29H29L35 19Z" fill="#FACC15" opacity="0.85"/>
+                            <!-- Handle Opening -->
+                            <rect x="42" y="31" width="54" height="20" rx="10" fill="#FAF8F5" stroke="#D97706" stroke-width="1.5"/>
+                            <!-- Recessed Side Panel -->
+                            <rect x="32" y="68" width="124" height="122" rx="12" fill="#7F1D1D" fill-opacity="0.28" stroke="#FDE68A" stroke-width="1.5" stroke-opacity="0.45"/>
+                            <!-- Volume Badge Inside Graphic -->
+                            <rect x="64" y="114" width="60" height="26" rx="6" fill="#FFFBEB" opacity="0.9"/>
+                            <text x="94" y="131" text-anchor="middle" fill="#991B1B" font-family="Inter, sans-serif" font-weight="900" font-size="12">10 LITRES</text>
+                            <defs>
+                                <linearGradient id="palmGallonGrad2" x1="94" y1="18" x2="94" y2="206" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#F59E0B"/>
+                                    <stop offset="14%" stop-color="#991B1B"/>
+                                    <stop offset="100%" stop-color="#651414"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-lg font-extrabold text-stone-900">10 Litres Gallon</h3>
+                                <span class="text-xs font-bold bg-green-50 text-palm-green px-2.5 py-1 rounded-lg">Value Pack</span>
+                            </div>
+                            <p class="text-sm text-stone-600 mt-2">
+                                Heavy-duty 10L sealed gallon ideal for restaurants, food vendors, boarding schools, and bulk households.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <button onclick="addToOrder('10 Litres Gallon', 'Commercial & Event Size')" class="w-full bg-red-700 hover:bg-red-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Stacked Wholesale Gallons (Matches Pyramid of 3 Gallons Photo 1000490767.jpg) -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div id="product-img-4" class="relative h-64 bg-gradient-to-b from-stone-50 to-amber-50/50 p-4 flex items-center justify-center overflow-hidden border-b border-stone-100">
+                        <span class="absolute top-3 left-3 bg-stone-900 text-amber-400 text-[11px] font-bold px-3 py-1 rounded-full z-10 shadow-xs">
+                            Wholesale Pyramid
+                        </span>
+                        <!-- Realistic SVG Sample of Stacked Pyramid of 3 Red-Capped Palm Oil Gallons -->
+                        <svg class="h-52 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300" viewBox="0 0 220 215" fill="none">
+                            <!-- Top Center Gallon -->
+                            <g transform="translate(66, 8)">
+                                <rect x="12" y="4" width="18" height="9" rx="2" fill="#DC2626"/>
+                                <path d="M12 13H68C73 13 77 17 77 22V86C77 90 73 94 68 94H14C9 94 5 90 5 86V24C5 17 8 13 12 13Z" fill="url(#stackGrad)" stroke="#D97706" stroke-width="1"/>
+                                <rect x="38" y="19" width="26" height="10" rx="5" fill="#FAF8F5"/>
+                                <rect x="14" y="38" width="54" height="46" rx="5" fill="#7F1D1D" fill-opacity="0.25" stroke="#FDE68A" stroke-width="1" stroke-opacity="0.5"/>
+                            </g>
+
+                            <!-- Bottom Left Gallon -->
+                            <g transform="translate(18, 102)">
+                                <rect x="14" y="4" width="20" height="10" rx="2" fill="#DC2626"/>
+                                <path d="M12 14H76C82 14 86 18 86 24V96C86 101 82 105 76 105H14C8 105 4 101 4 96V26C4 18 8 14 12 14Z" fill="url(#stackGrad)" stroke="#D97706" stroke-width="1"/>
+                                <rect x="44" y="21" width="28" height="11" rx="5.5" fill="#FAF8F5"/>
+                                <rect x="14" y="42" width="62" height="52" rx="6" fill="#7F1D1D" fill-opacity="0.25" stroke="#FDE68A" stroke-width="1" stroke-opacity="0.5"/>
+                            </g>
+
+                            <!-- Bottom Right Gallon -->
+                            <g transform="translate(112, 102)">
+                                <rect x="14" y="4" width="20" height="10" rx="2" fill="#DC2626"/>
+                                <path d="M12 14H76C82 14 86 18 86 24V96C86 101 82 105 76 105H14C8 105 4 101 4 96V26C4 18 8 14 12 14Z" fill="url(#stackGrad)" stroke="#D97706" stroke-width="1"/>
+                                <rect x="44" y="21" width="28" height="11" rx="5.5" fill="#FAF8F5"/>
+                                <rect x="14" y="42" width="62" height="52" rx="6" fill="#7F1D1D" fill-opacity="0.25" stroke="#FDE68A" stroke-width="1" stroke-opacity="0.5"/>
+                            </g>
+
+                            <defs>
+                                <linearGradient id="stackGrad" x1="40" y1="10" x2="40" y2="105" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FDE68A"/>
+                                    <stop offset="22%" stop-color="#B91C1C"/>
+                                    <stop offset="100%" stop-color="#7F1D1D"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-lg font-extrabold text-stone-900">25L Wholesale Gallons</h3>
+                                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Bulk</span>
+                            </div>
+                            <p class="text-sm text-stone-600 mt-2">
+                                High-volume 25-litre jerrycans and stacked carton/bulk supplies tailored for distributors, supermarkets, and stores.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <button onclick="addToOrder('25 Litres Wholesale Gallon', 'Bulk Distributor Supply')" class="w-full bg-palm-green hover:bg-green-900 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentic Fresh Production Gallery (Matches User's Fresh Basin, Funnel Pouring & Drum Photos) -->
+    <section id="process" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-red-700 font-bold tracking-wider uppercase text-xs sm:text-sm">Authenticity You Can See</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mt-2">
+                    Freshly Processed &amp; Filled Into Gallons
+                </h2>
+                <p class="text-stone-600 mt-3 text-base sm:text-lg">
+                    Visual samples showing our pure red palm oil in stainless clarifying basins, funneled directly into yellow jerrycans, and poured into bulk drums.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Gallery Card 1: Stainless Basin with Rich Crimson Palm Oil (Matches 1000490752.jpg) -->
+                <div id="gallery-img-1" class="group relative rounded-3xl overflow-hidden shadow-md border border-stone-200 h-80 bg-stone-200">
+                    <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+                        <!-- Paving Stone Background -->
+                        <rect width="400" height="320" fill="#D6CEC2"/>
+                        <path d="M0 60H400M0 140H400M0 220H400M80 0V320M200 0V320M320 0V320" stroke="#B8AFA3" stroke-width="3"/>
+                        <!-- Outer Stainless Steel Basin Rim -->
+                        <circle cx="205" cy="155" r="142" fill="url(#steelRim)" stroke="#78716C" stroke-width="3"/>
+                        <!-- Pure Deep Red Palm Oil Pool -->
+                        <circle cx="205" cy="155" r="124" fill="url(#crimsonOil)"/>
+                        <!-- Glossy Sunlight Reflection on Oil -->
+                        <ellipse cx="245" cy="105" rx="45" ry="22" transform="rotate(-25 245 105)" fill="#FCA5A5" opacity="0.25"/>
+                        <!-- Floating Stainless Dipping Bowl -->
+                        <circle cx="132" cy="175" r="42" fill="url(#steelRim)" stroke="#57534E" stroke-width="2"/>
+                        <circle cx="132" cy="175" r="33" fill="#B45309"/>
+                        <circle cx="132" cy="178" r="13" fill="#DC2626"/>
+                        <defs>
+                            <linearGradient id="steelRim" x1="60" y1="20" x2="340" y2="290" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E7E5E4"/>
+                                <stop offset="50%" stop-color="#A8A29E"/>
+                                <stop offset="100%" stop-color="#78716C"/>
+                            </linearGradient>
+                            <radialGradient id="crimsonOil" cx="40%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#DC2626"/>
+                                <stop offset="70%" stop-color="#991B1B"/>
+                                <stop offset="100%" stop-color="#7F1D1D"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Step 1 • Clarification</span>
+                        <h3 class="text-lg font-bold mt-1">Rich, Natural Crimson Color</h3>
+                        <p class="text-xs text-stone-200 mt-1">Freshly extracted oil in stainless basins with natural thickness and authentic aroma.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 2: Pouring into Yellow Jerrycans via Funnel (Matches 1000490758.jpg & 1000490761.jpg) -->
+                <div id="gallery-img-2" class="group relative rounded-3xl overflow-hidden shadow-md border border-stone-200 h-80 bg-amber-900">
+                    <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+                        <!-- Earthy Courtyard Floor -->
+                        <rect width="400" height="320" fill="#8C583A"/>
+                        <!-- Dark Processing Pot in Background -->
+                        <ellipse cx="235" cy="115" rx="95" ry="65" fill="#292524" stroke="#44403C" stroke-width="4"/>
+                        <ellipse cx="235" cy="122" rx="82" ry="50" fill="#B91C1C"/>
+                        <!-- Left Filled Yellow Jerrycan -->
+                        <rect x="28" y="105" width="92" height="125" rx="16" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                        <circle cx="88" cy="125" r="13" fill="#DC2626"/>
+                        <!-- Front Yellow Jerrycan Being Filled -->
+                        <rect x="145" y="165" width="125" height="145" rx="18" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                        <!-- Black Funnel on Jerrycan Mouth -->
+                        <path d="M180 125H236L220 165H196L180 125Z" fill="#1C1917"/>
+                        <ellipse cx="208" cy="125" rx="28" ry="10" fill="#44403C"/>
+                        <!-- Tilted Bowl Pouring Rich Stream of Red Palm Oil -->
+                        <ellipse cx="265" cy="65" rx="58" ry="44" fill="#57534E"/>
+                        <ellipse cx="262" cy="68" rx="48" ry="35" fill="#DC2626"/>
+                        <!-- Flowing Red Oil Stream -->
+                        <path d="M225 85 C215 105, 212 118, 208 130 C204 118, 200 102, 212 80 Z" fill="#EF4444"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Step 2 • Gallon Filling</span>
+                        <h3 class="text-lg font-bold mt-1">Direct-to-Gallon Packaging</h3>
+                        <p class="text-xs text-stone-200 mt-1">Carefully funneled into clean yellow jerrycans to lock in freshness.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 3: Pouring from Yellow Gallon into Blue Bulk Drum (Matches 1000490764.jpg) -->
+                <div id="gallery-img-3" class="group relative rounded-3xl overflow-hidden shadow-md border border-stone-200 h-80 bg-blue-950">
+                    <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+                        <rect width="400" height="320" fill="#1E3A8A"/>
+                        <!-- Blue Wholesale Drum Top -->
+                        <ellipse cx="200" cy="185" rx="185" ry="110" fill="#2563EB" stroke="#60A5FA" stroke-width="5"/>
+                        <ellipse cx="200" cy="185" rx="168" ry="95" fill="#991B1B"/>
+                        <!-- Glowing Red Oil Pool Inside Drum -->
+                        <ellipse cx="215" cy="200" rx="135" ry="65" fill="#DC2626"/>
+                        <!-- Tilted Yellow Jerrycan at Top -->
+                        <path d="M0 0H295L265 95C245 120 185 125 135 110L0 95V0Z" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+                        <!-- Jerrycan Spout -->
+                        <circle cx="145" cy="42" r="24" fill="#EAB308" stroke="#A16207" stroke-width="3"/>
+                        <!-- Thick Glossy Stream of Pure Red Palm Oil Pouring into Drum -->
+                        <path d="M138 35 C195 75, 245 145, 275 225 L235 232 C210 155, 165 88, 128 48 Z" fill="url(#pourStream)"/>
+                        <path d="M142 40 C192 80, 238 148, 264 222" stroke="#FCA5A5" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="pourStream" x1="130" y1="35" x2="265" y2="230" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7F1D1D"/>
+                                <stop offset="50%" stop-color="#DC2626"/>
+                                <stop offset="100%" stop-color="#EF4444"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Step 3 • Bulk &amp; Wholesale</span>
+                        <h3 class="text-lg font-bold mt-1">Ready for Nationwide Dispatch</h3>
+                        <p class="text-xs text-stone-200 mt-1">Consistent quality across single gallons and bulk drum orders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedicated Sticker & Brand Verification Showcase -->
+    <section id="sticker-showcase" class="py-16 sm:py-24 bg-gradient-to-br from-palm-green via-green-900 to-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Sticker Display -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div id="showcase-sticker-slot" class="bg-white p-3 rounded-3xl shadow-2xl max-w-sm w-full border-4 border-amber-400">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-sky-200 via-amber-50 to-emerald-100 text-stone-900 p-5 text-center border-2 border-red-700">
+                            <p class="font-black text-2xl sm:text-3xl text-palm-green leading-none">UCCHIEL</p>
+                            <p class="text-[11px] font-bold bg-palm-green text-white px-3.5 py-0.5 rounded-full inline-block mt-1 tracking-widest">GENERAL MERCHANDISE</p>
+                            <p class="font-display italic font-black text-4xl sm:text-5xl text-red-700 my-2 drop-shadow-[0_2px_0_rgba(250,204,21,1)]">Palm Oil</p>
+                            <p class="text-sm font-extrabold italic text-palm-green">Pure • Natural • Healthy</p>
+
+                            <!-- Mini Bottles & Badge Graphic -->
+                            <div class="my-4 py-3 px-3 bg-white/90 rounded-2xl border border-amber-300 flex items-center justify-around">
+                                <svg class="w-16 h-20" viewBox="0 0 84 136" fill="none">
+                                    <rect x="28" y="4" width="28" height="11" rx="3" fill="#FACC15"/>
+                                    <path d="M24 15H60L70 32V124C70 128.4 66.4 132 62 132H22C17.6 132 14 128.4 14 124V32L24 15Z" fill="#DC2626"/>
+                                    <path d="M14 46H70M14 66H70M14 86H70M14 106H70" stroke="#7F1D1D" stroke-width="3"/>
+                                </svg>
+                                <div class="text-left">
+                                    <span class="inline-block bg-palm-green text-amber-300 font-black px-3 py-1 rounded-full text-xs">100% NATURAL</span>
+                                    <p class="text-xs font-extrabold text-red-800 mt-1.5">Net Volume 750ml</p>
+                                    <p class="text-[11px] text-stone-600 font-semibold">+ 5L, 10L &amp; 25L Gallons</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-red-700 text-white rounded-xl p-3 text-left text-xs space-y-1">
+                                <p class="font-bold">NO 2 EZEKIAH STREET, AROMA, AWKA, ANAMBRA STATE, NIGERIA.</p>
+                                <p class="text-amber-200">chukwulofavour@gmail.com</p>
+                                <p class="font-extrabold text-amber-300">0803 749 9726</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Order / Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-stone-200">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mb-2">Direct Order &amp; Inquiry Form</h3>
+                        <p class="text-sm text-stone-500 mb-6">Fill out your preferred gallon sizes and contact info—we will respond promptly to confirm your order.</p>
+
+                        <form id="order-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Full Name *</label>
+                                    <input type="text" id="customer-name" required placeholder="e.g. Chinedu Okafor" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-red-600 focus:border-red-600 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Phone / SMS Number *</label>
+                                    <input type="tel" id="customer-phone" required placeholder="e.g. 0803 000 0000" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-red-600 focus:border-red-600 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="gallon-size" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Preferred Size *</label>
+                                    <select id="gallon-size" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-red-600 focus:border-red-600 outline-none text-sm bg-white">
+                                        <option value="750ml Table Bottle">750ml Table Bottle (Net Volume 750ml)</option>
+                                        <option value="5 Litres Gallon" selected>5 Litres Gallon</option>
+                                        <option value="10 Litres Gallon">10 Litres Gallon</option>
+                                        <option value="25 Litres Wholesale Gallon">25 Litres Wholesale Gallon</option>
+                                        <option value="Mixed / Bulk Custom Order">Mixed / Bulk Custom Order</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="quantity" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Quantity (Gallons/Bottles) *</label>
+                                    <input type="number" id="quantity" min="1" value="2" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-red-600 focus:border-red-600 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="delivery-address" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Delivery Location / Notes</label>
+                                <textarea id="delivery-address" rows="3" placeholder="Enter your delivery address or any special packaging notes..." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-red-600 focus:border-red-600 outline-none text-sm"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 bg-red-700 hover:bg-red-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Send Order via Email</span>
+                                </button>
+                                <button type="button" onclick="sendViaSMS()" class="flex-1 bg-palm-green hover:bg-green-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Send SMS</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 pt-14 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-stone-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block font-extrabold text-lg text-white leading-none">UCCHIEL</span>
+                            <span class="block text-[11px] font-bold tracking-widest text-amber-400 uppercase mt-0.5">General Merchandise</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Your trusted supplier of 100% pure, natural, and healthy red palm oil in 750ml bottles and bulk gallons across Awka, Anambra State, and Nigeria.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#about" class="hover:text-amber-400 transition-colors">Why UCCHIEL Palm Oil</a></li>
+                        <li><a href="#products" class="hover:text-amber-400 transition-colors">Gallons &amp; Bottle Sizes</a></li>
+                        <li><a href="#process" class="hover:text-amber-400 transition-colors">Production Gallery</a></li>
+                        <li><a href="#sticker-showcase" class="hover:text-amber-400 transition-colors">Official Label Verification</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Information</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                            <span>No 2 Ezekiah Street, Aroma, Awka, Anambra State, Nigeria.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>0803 749 9726</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>chukwulofavour@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; <span id="current-year"></span> UCCHIEL GENERAL MERCHANDISE. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <button onclick="downloadWebsiteFile()" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3.5 py-2 rounded-xl transition-colors shadow-xs">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download Website (index.html)</span>
+                    </button>
+                    <p class="hidden sm:inline">100% Natural • Pure • Healthy Red Palm Oil</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Order Basket Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
+            <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-red-700"></i>
+                    <h3 class="font-extrabold text-lg text-stone-900">Your Gallon Order List</h3>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-lg text-stone-500 hover:bg-stone-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <p class="text-sm text-stone-500 text-center py-12">Your order list is currently empty. Add bottles or gallons from the product section!</p>
+            </div>
+
+            <div class="p-6 border-t border-stone-200 bg-stone-50 space-y-3">
+                <button onclick="checkoutSMS()" class="w-full bg-palm-green hover:bg-green-900 text-white font-bold py-3.5 px-5 rounded-xl shadow flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Send Order List by SMS</span>
+                </button>
+                <button onclick="checkoutEmail()" class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Send Order List via Email</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Box (No alert() used) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-stone-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3 max-w-sm">
+            <div class="w-8 h-8 rounded-full bg-palm-green text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Live Local Photo Loader Modal (Lets user pick their actual phone images into any slot) -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closePhotoManager()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 z-10 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                <div>
+                    <h3 class="text-lg font-extrabold text-stone-900">Load Your Camera Photos</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Select your exact sticker &amp; gallon photos from your phone to preview them live.</p>
+                </div>
+                <button onclick="closePhotoManager()" class="p-2 rounded-xl text-stone-500 hover:bg-stone-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 mt-5 text-sm">
+                <div>
+                    <label class="block font-bold text-stone-800 mb-1">1. Official UCCHIEL Sticker Image</label>
+                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['hero-sticker-slot', 'showcase-sticker-slot'], 'Official UCCHIEL Sticker')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 border border-stone-200 rounded-xl p-1.5">
+                </div>
+                <div>
+                    <label class="block font-bold text-stone-800 mb-1">2. 5 Litres Gallon Photo</label>
+                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['product-img-2'], '5 Litres Palm Oil Gallon')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 border border-stone-200 rounded-xl p-1.5">
+                </div>
+                <div>
+                    <label class="block font-bold text-stone-800 mb-1">3. 10 Litres Gallon Photo</label>
+                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['product-img-3'], '10 Litres Palm Oil Gallon')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 border border-stone-200 rounded-xl p-1.5">
+                </div>
+                <div>
+                    <label class="block font-bold text-stone-800 mb-1">4. Stacked Wholesale Gallons Photo</label>
+                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['product-img-4'], 'Stacked Wholesale Palm Oil Gallons')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 border border-stone-200 rounded-xl p-1.5">
+                </div>
+                <div>
+                    <label class="block font-bold text-stone-800 mb-1">5. Fresh Oil / Filling Production Photos (Select up to 3)</label>
+                    <input type="file" accept="image/*" multiple onchange="previewGalleryBatch(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-green-50 file:text-palm-green hover:file:bg-green-100 border border-stone-200 rounded-xl p-1.5">
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-stone-200 flex justify-end">
+                <button onclick="closePhotoManager()" class="bg-palm-green hover:bg-green-900 text-white font-bold px-6 py-2.5 rounded-xl text-sm">
+                    Done &amp; View Website
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Order List State
+        let orderCart = [];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function addToOrder(name, subtitle) {
+            const existing = orderCart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                orderCart.push({ name, subtitle, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added ${name} to your order list!`);
+        }
+
+        function updateItemQty(index, delta) {
+            orderCart[index].qty += delta;
+            if (orderCart[index].qty <= 0) {
+                orderCart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalItems = orderCart.reduce((sum, item) => sum + item.qty, 0);
+
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (orderCart.length === 0) {
+                container.innerHTML = `<p class="text-sm text-stone-500 text-center py-12">Your order list is currently empty. Add bottles or gallons from the product section!</p>`;
+                return;
+            }
+
+
+            container.innerHTML = orderCart.map(function(item, idx) {
+                return '<div class="flex items-center justify-between bg-stone-50 p-4 rounded-2xl border border-stone-200 gap-3">' +
+                    '<div class="min-w-0"><p class="font-bold text-stone-900 text-sm">' + escapeHtml(item.name) + '</p>' +
+                    '<p class="text-xs text-stone-500">' + escapeHtml(item.subtitle || "") + '</p>' +
+                    '<p class="text-xs font-semibold text-red-700 mt-1">Quantity: ' + item.qty + '</p></div>' +
+                    '<div class="flex items-center gap-2 shrink-0">' +
+                    '<button type="button" onclick="updateItemQty(' + idx + ', -1)" class="w-8 h-8 rounded-lg border border-stone-300 font-bold">−</button>' +
+                    '<span class="font-bold text-sm">' + item.qty + '</span>' +
+                    '<button type="button" onclick="updateItemQty(' + idx + ', 1)" class="w-8 h-8 rounded-lg border border-stone-300 font-bold">+</button></div></div>';
+            }).join("");
+        }
+
+        const ORDER_EMAIL = "chukwulofavour@gmail.com";
+        const SMS_NUMBER = "+2348037499726";
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"]/g, function(char) {
+                return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char];
+            });
+        }
+
+        function toggleCart(forceOpen) {
+            const drawer = document.getElementById("cart-drawer");
+            if (typeof forceOpen === "boolean") drawer.classList.toggle("hidden", !forceOpen);
+            else drawer.classList.toggle("hidden");
+        }
+
+        function buildCartMessage() {
+            if (!orderCart.length) { showToast("Your order list is empty. Please add a product first."); return ""; }
+            const lines = orderCart.map(function(item) { return "• " + item.name + " — Quantity: " + item.qty; });
+            const total = orderCart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+            return ["Hello UCCHIEL GENERAL MERCHANDISE,","","I would like to place an order for:"].concat(lines).concat(["","Total items/containers: " + total,"","Please confirm availability, price and delivery details.","","Thank you."]).join("\n");
+        }
+
+        function openSMS(message) {
+            if (!message) return;
+            const smsUrl = "sms:" + SMS_NUMBER + "?body=" + encodeURIComponent(message);
+            // Open the phone's SMS app with the order addressed to the confirmed number.
+            window.location.href = smsUrl;
+        }
+
+        function openEmail(message, subject) {
+            if (!message) return;
+            const emailUrl = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent(subject || "Palm Oil Order - UCCHIEL GENERAL MERCHANDISE") + "&body=" + encodeURIComponent(message);
+            // mailto opens the customer's configured email app with the order already filled in.
+            window.location.href = emailUrl;
+        }
+
+        function checkoutSMS() { const message = buildCartMessage(); if (message) openSMS(message); }
+        function checkoutEmail() { const message = buildCartMessage(); if (message) openEmail(message); }
+
+        function readDirectOrderForm() {
+            const name = document.getElementById("customer-name").value.trim();
+            const phone = document.getElementById("customer-phone").value.trim();
+            const size = document.getElementById("gallon-size").value;
+            const quantity = document.getElementById("quantity").value;
+            const address = document.getElementById("delivery-address").value.trim();
+            if (!name || !phone || !quantity || Number(quantity) < 1) {
+                showToast("Please enter your name, phone number and a valid quantity."); return "";
+            }
+            return ["Hello UCCHIEL GENERAL MERCHANDISE,","","I would like to place an order:","Customer name: " + name,"Customer phone: " + phone,"Product / size: " + size,"Quantity: " + quantity,"Delivery location / notes: " + (address || "Not provided"),"","Please confirm the total price, availability and delivery arrangements.","","Thank you."].join("\n");
+        }
+
+        function handleFormSubmit(event) { event.preventDefault(); const message = readDirectOrderForm(); if (message) openEmail(message); }
+        function sendViaSMS() { const message = readDirectOrderForm(); if (message) openSMS(message); }
+
+        const originalAddToOrder = addToOrder;
+        addToOrder = function(name, subtitle) { originalAddToOrder(name, subtitle); toggleCart(true); };
+
+        function openPhotoManager() { document.getElementById("photo-modal").classList.remove("hidden"); }
+        function closePhotoManager() { document.getElementById("photo-modal").classList.add("hidden"); }
+
+        function previewCustomImage(event, targetIds, label) {
+            const file = event.target.files && event.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function() {
+                targetIds.forEach(function(id) {
+                    const target = document.getElementById(id); if (!target) return;
+                    target.innerHTML = ""; const img = document.createElement("img");
+                    img.src = reader.result; img.alt = label; img.className = "w-full h-full object-contain rounded-xl";
+                    target.appendChild(img);
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewGalleryBatch(event) {
+            const files = Array.from(event.target.files || []).slice(0, 3);
+            const slots = ["gallery-img-1", "gallery-img-2", "gallery-img-3"];
+            files.forEach(function(file, index) {
+                const target = document.getElementById(slots[index]); if (!target) return;
+                const reader = new FileReader();
+                reader.onload = function() {
+                    target.innerHTML = ""; const img = document.createElement("img");
+                    img.src = reader.result; img.alt = "Palm oil production photo";
+                    img.className = "w-full h-full object-cover rounded-xl"; target.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function downloadWebsiteFile() {
+            const blob = new Blob([document.documentElement.outerHTML], {type:"text/html;charset=utf-8"});
+            const url = URL.createObjectURL(blob); const link = document.createElement("a");
+            link.href = url; link.download = "index.html"; document.body.appendChild(link); link.click();
+            link.remove(); URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
