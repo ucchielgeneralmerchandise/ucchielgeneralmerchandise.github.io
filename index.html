@@ -82,10 +82,8 @@
 
                 <!-- CTA & Cart Button -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="openPhotoManager()" class="hidden sm:inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition-colors" title="Load your local image files into the live preview">
-                        <i data-lucide="image-plus" class="w-4 h-4 text-red-700"></i>
-                        <span>Load Photos</span>
-                    </button>
+
+
                     <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition-colors" aria-label="View Order List">
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                         <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-red-700 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
@@ -107,9 +105,8 @@
             <a href="#process" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Production</a>
             <a href="#sticker-showcase" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Official Label</a>
             <a href="#contact" class="block py-2.5 px-3 rounded-lg font-medium text-stone-700 hover:bg-amber-50 hover:text-red-700">Contact & Location</a>
-            <button onclick="openPhotoManager()" class="w-full text-left py-2.5 px-3 rounded-lg font-bold text-red-700 bg-amber-50 flex items-center gap-2">
-                <i data-lucide="image-plus" class="w-4 h-4"></i> Load Your Local Photos
-            </button>
+
+
         </div>
     </header>
 
@@ -277,7 +274,8 @@
                             </div>
                             <div class="mt-3 px-2 flex items-center justify-between text-xs text-stone-500 font-medium">
                                 <span>Official Brand Sticker</span>
-                                <button onclick="openPhotoManager()" class="text-red-700 hover:underline font-bold">Swap with Photo File</button>
+
+
                             </div>
                         </div>
                     </div>
@@ -351,10 +349,8 @@
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openPhotoManager()" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-300 text-xs sm:text-sm font-bold text-amber-900 shadow-xs transition-colors">
-                        <i data-lucide="camera" class="w-4 h-4 text-red-700"></i>
-                        <span>Preview Your Camera Photos</span>
-                    </button>
+
+
                 </div>
             </div>
 
@@ -807,51 +803,6 @@
         </div>
     </div>
 
-    <!-- Live Local Photo Loader Modal (Lets user pick their actual phone images into any slot) -->
-    <div id="photo-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div onclick="closePhotoManager()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
-        <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 z-10 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-stone-200">
-                <div>
-                    <h3 class="text-lg font-extrabold text-stone-900">Load Your Camera Photos</h3>
-                    <p class="text-xs text-stone-500 mt-0.5">Select your exact sticker &amp; gallon photos from your phone to preview them live.</p>
-                </div>
-                <button onclick="closePhotoManager()" class="p-2 rounded-xl text-stone-500 hover:bg-stone-100">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="space-y-4 mt-5 text-sm">
-                <div>
-                    <label class="block font-bold text-stone-800 mb-1">1. Official UCCHIEL Sticker Image</label>
-                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['hero-sticker-slot', 'showcase-sticker-slot'], 'Official UCCHIEL Sticker')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 border border-stone-200 rounded-xl p-1.5">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-800 mb-1">2. 5 Litres Gallon Photo</label>
-                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['product-img-2'], '5 Litres Palm Oil Gallon')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 border border-stone-200 rounded-xl p-1.5">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-800 mb-1">3. 10 Litres Gallon Photo</label>
-                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['product-img-3'], '10 Litres Palm Oil Gallon')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 border border-stone-200 rounded-xl p-1.5">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-800 mb-1">4. Stacked Wholesale Gallons Photo</label>
-                    <input type="file" accept="image/*" onchange="previewCustomImage(event, ['product-img-4'], 'Stacked Wholesale Palm Oil Gallons')" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 border border-stone-200 rounded-xl p-1.5">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-800 mb-1">5. Fresh Oil / Filling Production Photos (Select up to 3)</label>
-                    <input type="file" accept="image/*" multiple onchange="previewGalleryBatch(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-green-50 file:text-palm-green hover:file:bg-green-100 border border-stone-200 rounded-xl p-1.5">
-                </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-stone-200 flex justify-end">
-                <button onclick="closePhotoManager()" class="bg-palm-green hover:bg-green-900 text-white font-bold px-6 py-2.5 rounded-xl text-sm">
-                    Done &amp; View Website
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
@@ -984,38 +935,6 @@
 
         const originalAddToOrder = addToOrder;
         addToOrder = function(name, subtitle) { originalAddToOrder(name, subtitle); toggleCart(true); };
-
-        function openPhotoManager() { document.getElementById("photo-modal").classList.remove("hidden"); }
-        function closePhotoManager() { document.getElementById("photo-modal").classList.add("hidden"); }
-
-        function previewCustomImage(event, targetIds, label) {
-            const file = event.target.files && event.target.files[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function() {
-                targetIds.forEach(function(id) {
-                    const target = document.getElementById(id); if (!target) return;
-                    target.innerHTML = ""; const img = document.createElement("img");
-                    img.src = reader.result; img.alt = label; img.className = "w-full h-full object-contain rounded-xl";
-                    target.appendChild(img);
-                });
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function previewGalleryBatch(event) {
-            const files = Array.from(event.target.files || []).slice(0, 3);
-            const slots = ["gallery-img-1", "gallery-img-2", "gallery-img-3"];
-            files.forEach(function(file, index) {
-                const target = document.getElementById(slots[index]); if (!target) return;
-                const reader = new FileReader();
-                reader.onload = function() {
-                    target.innerHTML = ""; const img = document.createElement("img");
-                    img.src = reader.result; img.alt = "Palm oil production photo";
-                    img.className = "w-full h-full object-cover rounded-xl"; target.appendChild(img);
-                };
-                reader.readAsDataURL(file);
-            });
-        }
 
         function downloadWebsiteFile() {
             const blob = new Blob([document.documentElement.outerHTML], {type:"text/html;charset=utf-8"});
